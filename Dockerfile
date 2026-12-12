@@ -28,6 +28,11 @@ FROM --platform=linux/amd64 eclipse-temurin:17-jre-jammy
 
 WORKDIR /app
 
+# Update OS packages to include security fixes
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
 # Create non-root application user
 RUN groupadd --system spring \
     && useradd --system --gid spring spring
