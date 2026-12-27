@@ -3,7 +3,7 @@
 # Stage 1: Build Spring Boot Application
 # ==========================================
 
-FROM --platform=linux/amd64 maven:3.9.9-eclipse-temurin-17 AS builder
+FROM --platform=linux/amd64 maven:3.9.9-eclipse-temurin-21 AS builder
 
 WORKDIR /app
 
@@ -24,11 +24,11 @@ RUN mvn clean package -DskipTests
 # Stage 2: Run Spring Boot Application
 # ==========================================
 
-FROM --platform=linux/amd64 eclipse-temurin:17-jre-jammy
+FROM --platform=linux/amd64 eclipse-temurin:21-jre-jammy
 
 WORKDIR /app
 
-# Update OS packages to include security fixes
+# Update OS packages
 RUN apt-get update \
     && apt-get upgrade -y \
     && rm -rf /var/lib/apt/lists/*
